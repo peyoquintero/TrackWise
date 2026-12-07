@@ -4,8 +4,43 @@
 ![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-3178c6)
 ![React 19](https://img.shields.io/badge/React-19-61dafb)
 
-Decision-support dashboard for food access gaps across 490 Central Florida census tracts
-(Orange, Osceola, Seminole, Lake). Full requirements: [SPECIFICATION.md](SPECIFICATION.md).
+**See where Central Florida residents face food-access gaps, what kind of gap each census tract has, and how confident the analysis is.**
+
+[Specification](SPECIFICATION.md) · [Data pipeline](docs/DATA_PIPELINE.md)
+
+<!-- Add a live demo link and a screenshot here, for example:
+![TrackWise dashboard](docs/screenshots/dashboard.png) -->
+
+## Why this exists
+
+Food-assistance organizations have to decide where to send limited resources. Public
+Census and USDA data can help answer that, but it is spread across several datasets
+and hard to read. TrackWise combines them for 490 census tracts in Orange, Osceola,
+Seminole and Lake counties and turns them into:
+
+- a **red-scale map** of food-access gaps,
+- **ranked lists** of tracts,
+- a **gap type** for every tract, assigned by five ordered rules,
+- a **confidence level** so users know how much to trust each result,
+- **recommended actions** for food-assistance organizations,
+- an **assistant** that answers questions using computed statistics.
+
+## Highlights
+
+- **Classification is a pure function.** `classifyTractGaps` applies the ordered rules and is unit-tested without a browser.
+- **Headline figures are computed, not typed in.** `server/stats.ts` derives them from the loaded dataset.
+- **Read-only data API.**
+- **Production hygiene.** Strict TypeScript, Biome, Vitest, CI, Dependabot, Helmet, rate limiting and a non-root Docker image with a health check.
+
+## Tech stack
+
+| Area | Tools |
+| --- | --- |
+| Front end | React 19, TypeScript, Vite, Google Maps, Leaflet |
+| Back end | Node 22, Express |
+| Data | US Census Bureau American Community Survey, USDA SRAM, 2020 TIGER/Line tract boundaries |
+| AI | Gemini, with a built-in analytical fallback |
+| Quality | Vitest, Testing Library, Biome, GitHub Actions, Dependabot |
 
 ## Quick start
 
@@ -89,3 +124,8 @@ Helmet is enabled. In production a Content-Security-Policy is sent in **report-o
 - Lint/format uses Biome rather than ESLint because `typescript-eslint` does not yet support TypeScript 7.
 
 A pre-commit hook (simple-git-hooks) runs lint and typecheck after `npm install`. Dependabot opens weekly update PRs.
+
+## Contributors
+
+- [Pedro Quintero](https://github.com/peyoquintero)
+- [Fabian Rico](https://github.com/ricovar96)

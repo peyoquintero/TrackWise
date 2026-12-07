@@ -99,8 +99,7 @@ Read-only. `GET /api/health`, `/api/db/{tracts,snap-retailers,churches,schools,s
 
 - **Classification is a pure function.** `classifyTractGaps` applies the five ordered rules from the specification, so every gap type is unit-tested without a browser.
 - **The assistant never makes up numbers.** `server/stats.ts` computes totals from the loaded dataset; the Gemini prompt and the offline fallback both quote those values.
-- **The API is read-only on purpose.** Writes are blocked at the route level and in `firestore.rules`.
-- **Firebase web config is public by design.** Access is controlled by the Firestore rules, not by hiding the config.
+- **The API is read-only on purpose.** Writes are blocked at the route level.
 
 ## Configuration
 
